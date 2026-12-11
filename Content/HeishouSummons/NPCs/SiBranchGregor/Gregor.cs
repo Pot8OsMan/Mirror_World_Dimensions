@@ -21,18 +21,6 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
 
         private AnimationState animationState = AnimationState.Idle;
 
-        private const int IdleStart = 0;
-        private const int IdleFrames = 6;
-
-        private const int WalkStart = 4;
-        private const int WalkFrames = 6;
-
-        private const int AttackStart = 10;
-        private const int AttackFrames = 6;
-
-        private const int HurtStart = 16;
-        private const int HurtFrames = 2;
-
         public override void SetDefaults()
         {
             NPC.width = 40;
@@ -73,13 +61,13 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
         private int currentAnimationFrame;
         private int animationTimer;
 
-        private const int FrameWidth = 128;
-        private const int FrameHeight = 176;
+        private const int FrameWidth = 1280;
+        private const int FrameHeight = 837;
 
         private const int IdleRow = 0;
         private const int WalkRow = 1;
-        private const int AttackRow = 2;
-        private const int HurtRow = 3;
+        private const int HurtRow = 2;
+        private const int AttackRow = 3;
 
         public override void FindFrame(int frameHeight)
         {
@@ -91,32 +79,32 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
             {
                 case AnimationState.Idle:
                     row = IdleRow;
-                    frameCount = 6;
-                    frameSpeed = 8;
+                    frameCount = 54;
+                    frameSpeed = 12;
                     break;
 
                 case AnimationState.Walking:
                     row = WalkRow;
-                    frameCount = 12;
-                    frameSpeed = 6;
-                    break;
-
-                case AnimationState.Attack:
-                    row = AttackRow;
-                    frameCount = 12;
-                    frameSpeed = 4;
+                    frameCount = 1;
+                    frameSpeed = 1;
                     break;
 
                 case AnimationState.Hurt:
                     row = HurtRow;
-                    frameCount = 2;
+                    frameCount = 1;
+                    frameSpeed = 1;
+                    break;
+
+                case AnimationState.Attack:
+                    row = AttackRow;
+                    frameCount = 10;
                     frameSpeed = 4;
                     break;
 
                 default:
                     row = IdleRow;
-                    frameCount = 6;
-                    frameSpeed = 8;
+                    frameCount = 54;
+                    frameSpeed = 12;
                     break;
             }
 
