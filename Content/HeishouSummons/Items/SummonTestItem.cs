@@ -35,7 +35,7 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.Items
                 player.GetSource_ItemUse(Item),
                 (int)player.Center.X,
                 (int)player.Center.Y,
-                ModContent.NPCType<Gregor>()
+                ModContent.NPCType<SiBranchGregor>()
             );
 
             if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
@@ -50,7 +50,7 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.Items
                 player.GetSource_ItemUse(Item),
                 (int)player.Center.X,
                 (int)player.Center.Y,
-                ModContent.NPCType<Gregor>()
+                ModContent.NPCType<SiBranchGregor>()
             );
 
             return true;

@@ -30,6 +30,11 @@ Mods: {
 				Tooltip: ""
 				DisplayName: Summon Test Item
 			}
+
+			TheLordOfHongyuanHongLuLeggings: {
+				Tooltip: ""
+				DisplayName: The Lord Of Hongyuan Hong Lu Leggings
+			}
 		}
 
 		Projectiles.GuanDaoCustomSwingProjectile.DisplayName: Guan Dao Custom Swing Projectile
@@ -49,6 +54,8 @@ Mods: {
 
 				DisplayName: Gregor
 			}
+
+			SiBranchGregor.DisplayName: Si Branch Gregor
 		}
 	}
 }
