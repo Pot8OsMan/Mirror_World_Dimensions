@@ -26,7 +26,7 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
             NPC.width = 40;
             NPC.height = 60;
 
-            NPC.scale = 0.3f;
+            NPC.scale = 0.32f;
 
             NPC.damage = 20;
             NPC.defense = 10;
