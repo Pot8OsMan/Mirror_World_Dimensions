@@ -21,10 +21,14 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
 
         private AnimationState animationState = AnimationState.Idle;
 
+        private const float AirSpringStrength = 0.12f;
+        private const float AirDamping = 0.82f;
+        private const float AirMaxSpeed = 12f;
+
         public override void SetDefaults()
         {
-            NPC.width = 40;
-            NPC.height = 60;
+            NPC.width = 24;
+            NPC.height = 42;
 
             NPC.scale = 0.32f;
 
@@ -133,39 +137,38 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
             int ownerIndex = (int)NPC.ai[0];
 
             if (ownerIndex < 0 || ownerIndex >= Main.maxPlayers)
-            {
-                NPC.velocity.X *= 0.9f;
                 return;
-            }
 
             Player owner = Main.player[ownerIndex];
 
             if (!owner.active || owner.dead)
-            {
-                NPC.velocity.X *= 0.9f;
                 return;
-            }
 
-            // Follow position slightly behind the owner.
-            Vector2 targetPosition = owner.Center;
+            bool ownerIsAirborne = Math.Abs(owner.velocity.Y) > 0.1f;
 
-            targetPosition.X -= owner.direction * 80f;
-
-            Vector2 distance = targetPosition - NPC.Center;
-
-            // Teleport if the companion gets extremely far away.
-            if (distance.Length() > 200f)
+            if (ownerIsAirborne)
             {
-                NPC.Center = targetPosition;
-                NPC.velocity = Vector2.Zero;
-                NPC.netUpdate = true;
-                return;
+                FollowOwnerInAir(owner);
             }
-
-            // Horizontal movement.
-            if (Math.Abs(distance.X) > 35f)
+            else
             {
-                NPC.direction = distance.X > 0 ? 1 : -1;
+                FollowOwnerOnGround(owner);
+            }
+        }
+
+        private void FollowOwnerOnGround(Player owner)
+        {
+            NPC.noGravity = false;
+            NPC.noTileCollide = false;
+
+            NPC.rotation = 0f;
+
+            float targetX = owner.Center.X - owner.direction * 65f;
+            float distanceX = targetX - NPC.Center.X;
+
+            if (Math.Abs(distanceX) > 35f)
+            {
+                NPC.direction = distanceX > 0 ? 1 : -1;
 
                 NPC.velocity.X += NPC.direction * 0.2f;
 
@@ -182,6 +185,51 @@ namespace ChinaManWuxiaNovel.Content.HeishouSummons.NPCs.SiBranchGregor
                 if (Math.Abs(NPC.velocity.X) < 0.1f)
                     NPC.velocity.X = 0f;
             }
+
+            // Prevent the sprite from facing away from the owner
+            // while it is standing still.
+            if (Math.Abs(distanceX) > 5f)
+                NPC.direction = distanceX > 0 ? 1 : -1;
+        }
+
+        private void FollowOwnerInAir(Player owner)
+        {
+            NPC.noGravity = true;
+            NPC.noTileCollide = true;
+
+            // Anchor slightly behind and above the player.
+            Vector2 anchor = owner.Center + new Vector2(
+                -owner.direction * 28f,
+                -8f
+            );
+
+            // Calculate displacement from summon to anchor.
+            Vector2 displacement = anchor - NPC.Center;
+
+            // Spring acceleration.
+            NPC.velocity += displacement * AirSpringStrength;
+
+            // Damping.
+            NPC.velocity *= AirDamping;
+
+            // Prevent excessive velocity.
+            if (NPC.velocity.Length() > AirMaxSpeed)
+            {
+                NPC.velocity = Vector2.Normalize(NPC.velocity) * AirMaxSpeed;
+            }
+
+            // Face the direction of travel.
+            if (Math.Abs(NPC.velocity.X) > 0.2f)
+            {
+                NPC.direction = NPC.velocity.X > 0 ? 1 : -1;
+            }
+
+            // Slightly rotate according to horizontal movement.
+            NPC.rotation = MathHelper.Clamp(
+                NPC.velocity.X * 0.035f,
+                -0.45f,
+                0.45f
+            );
         }
     }
 }
